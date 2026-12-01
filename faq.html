@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FAQ</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/icons/rede-pata.png">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/faq.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"> </script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="./assets/js/global.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="./assets/img/icons/rede-pata2.png" alt="Logo do site Rede Pata.">
+            Rede Pata
+        </a>
+
+        <a href="login.html" class="conta">
+            <ion-icon name="person-circle"></ion-icon>
+            <span id="texto-conta">Entrar</span>
+        </a>
+    </header>
+
+    <main class="pagina pagina-faq">
+        <section class="pagina-cabecalho">
+            <div class="pagina-titulo">
+                <h1>Como podemos ajudar?</h1>
+                <p>Encontre orientações sobre proteção animal, adoção responsável e utilização da Rede Pata.</p>
+            </div>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="paw"></ion-icon>
+                </div>
+                <h2>Sobre a Rede Pata</h2>
+            </div>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que é a Rede Pata?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>A Rede Pata é um projeto de extensão acadêmica desenvolvido para aproximar a comunidade, ONGs e protetores independentes de Bragança Paulista e região. A plataforma reúne informações sobre animais perdidos, encontrados e disponíveis para adoção, além de orientações sobre proteção animal.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Preciso criar uma conta para utilizar o site?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Não. A consulta aos anúncios e às orientações é livre. O cadastro é necessário para criar e gerenciar suas próprias publicações.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    A Rede Pata realiza resgates ou atendimentos veterinários?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Não. A plataforma facilita a divulgação e o contato entre as pessoas, mas não realiza resgates, transporte de animais ou atendimento veterinário. Conheça nossa ONG parceira na página <a href="sobre.html">Sobre</a>.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O site já funciona como uma plataforma definitiva?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Esta é uma versão demonstrativa do projeto. Os cadastros e as publicações são armazenados no próprio navegador e não são compartilhados entre dispositivos. Utilize apenas dados fictícios durante os testes.</p>
+            </details>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="search"></ion-icon>
+                </div>
+                <h2>Animais perdidos e encontrados</h2>
+            </div>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que fazer se meu animal desaparecer?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Inicie a procura o quanto antes e peça ajuda à comunidade.</p>
+                <ul>
+                    <li>Procure nas proximidades e nos locais que o animal costuma frequentar.</li>
+                    <li>Converse com vizinhos e estabelecimentos da região.</li>
+                    <li>Divulgue uma foto recente, características, data e local do desaparecimento e um contato seguro.</li>
+                    <li>Consulte o <a href="index.html">Feed</a> e compartilhe o anúncio em grupos locais e redes sociais.</li>
+                </ul>
+                <p>Tenha cuidado com pedidos de dinheiro e confirme as informações recebidas antes de combinar um reencontro.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Encontrei um animal na rua. O que devo fazer?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Aproxime-se somente se for seguro, sem perseguir ou encurralar o animal. Verifique se possui identificação e consulte anúncios de desaparecimento. Se puder acolhê-lo, ofereça água, alimentação adequada e abrigo seguro, mantendo-o separado de outros animais até receber orientação veterinária. Divulgue o encontro em grupos locais e confirme a identidade do responsável antes de entregá-lo. Não presuma que um animal sozinho foi abandonado.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que fazer se encontrar um animal ferido ou doente?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Procure orientação de um médico-veterinário o quanto antes. Não ofereça medicamentos por conta própria nem force a movimentação de um animal ferido. Se a aproximação oferecer risco, mantenha distância e solicite auxílio ao serviço competente do município.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como evitar que meu animal fuja?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Mantenha portões fechados, instale telas de proteção quando necessário e utilize guia nos passeios. Uma identificação com telefone atualizado facilita o reencontro. Em períodos de fogos de artifício, mantenha o animal em ambiente protegido e tranquilo.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como informar que meu animal foi encontrado?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Acesse <a href="conta.html">Minha conta</a>, localize a publicação e selecione “Marcar como encontrado”. O anúncio passará para a categoria de animais encontrados. Atualize também as divulgações feitas em outros canais.</p>
+            </details>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="heart"></ion-icon>
+                </div>
+                <h2>Adoção responsável</h2>
+            </div>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como faço para adotar um animal?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Acesse a página de <a href="adocao.html">Adoção</a> e consulte as informações do animal. Entre em contato com o responsável para conhecer seu histórico, suas necessidades e as condições de adoção. A publicação não garante a aprovação da adoção.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que devo considerar antes de adotar?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Adotar é assumir um compromisso por toda a vida do animal.</p>
+                <ul>
+                    <li>Considere os gastos com alimentação, higiene e assistência veterinária, inclusive emergências.</li>
+                    <li>Avalie seu tempo, rotina, moradia e condições de segurança.</li>
+                    <li>Converse com todos os moradores e considere os animais que já vivem na casa.</li>
+                    <li>Escolha um animal cujas necessidades sejam compatíveis com sua rotina, sem considerar apenas a aparência.</li>
+                    <li>Planeje os cuidados durante viagens e mudanças.</li>
+                </ul>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como funciona a adoção pela ONG parceira?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Segundo a entrevista com a equipe da ONG Paraíso da Cacau &amp; Cãopanheiros, os interessados passam por uma triagem e assinam um termo de responsabilidade. A ONG orienta sobre vacinação e garante a castração dos animais adotados, inclusive quando precisam aguardar a idade adequada. Confirme diretamente com a ONG as condições atuais e o acompanhamento necessário.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como ajudar um animal recém-adotado a se adaptar?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Prepare um espaço tranquilo, mantenha uma rotina de alimentação e descanso e respeite o tempo do animal. Apresente pessoas e outros animais gradualmente, sem forçar interações. Procure orientação profissional se surgirem dificuldades de saúde ou comportamento.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Por que a vacinação e a castração são importantes?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>A vacinação ajuda a prevenir doenças infecciosas. A castração contribui para evitar ninhadas não planejadas e pode trazer benefícios à saúde. O médico-veterinário deve indicar o momento adequado e os cuidados necessários para cada animal.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como disponibilizar um animal para adoção?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Entre em sua conta, acesse <a href="publicar.html">Publicar animal</a> e selecione “Para adoção”. Informe as características, necessidades e condições de saúde conhecidas. Antes de entregar o animal, converse com o interessado e avalie suas condições de cuidado.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que fazer quando o animal for adotado?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Acesse <a href="conta.html">Minha conta</a> e selecione “Marcar como adotado”. O anúncio deixará de aparecer na página de adoção e permanecerá em seu histórico.</p>
+            </details>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="hand-left"></ion-icon>
+                </div>
+                <h2>Como ajudar a causa animal</h2>
+            </div>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    A ONG pode acolher todos os animais resgatados?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Não. Conforme a entrevista, a ONG possui limitações de espaço, recursos e equipe voluntária. Receber animais acima da capacidade pode comprometer a segurança e o bem-estar dos que já estão abrigados. A disponibilidade de acolhimento precisa ser consultada diretamente com a instituição. A comunidade pode ajudar buscando lares temporários, atendimento veterinário e apoio para os animais.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que é um lar temporário?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>É um acolhimento provisório até que o animal possa retornar ao responsável ou encontrar uma família definitiva. Quem oferece um lar temporário deve combinar previamente os cuidados, despesas, duração e responsabilidades com as pessoas envolvidas.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como ajudar a ONG sem adotar um animal?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Segundo a entrevista, a ONG aceita diferentes formas de colaboração:</p>
+                <ul>
+                    <li>Compartilhar anúncios e campanhas de adoção.</li>
+                    <li>Doar ração, cobertores, camas, brinquedos e materiais de limpeza.</li>
+                    <li>Contribuir com despesas veterinárias e campanhas de arrecadação.</li>
+                    <li>Oferecer lar temporário ou colaborar como voluntário.</li>
+                    <li>Participar de feiras de adoção e outros eventos.</li>
+                </ul>
+                <p>Consulte a ONG para saber quais são as necessidades atuais e combinar visitas ou atividades.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como funciona o apadrinhamento?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>De acordo com a entrevista, é possível escolher um animal da ONG e contribuir com alimentação, vacinação ou outras despesas de cuidado, sem precisar adotá-lo. Entre em contato com a instituição para combinar a forma de contribuição.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como denunciar maus-tratos contra animais?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>No estado de São Paulo, denúncias podem ser registradas na <a href="https://www.webdenuncia.sp.gov.br/depa/" target="_blank" rel="noopener noreferrer">Delegacia Eletrônica de Proteção Animal (DEPA)</a>. Informe o endereço e descreva os fatos. Se for seguro, reúna fotos ou outras evidências, sem invadir propriedades ou confrontar envolvidos. Em caso de emergência, ligue 190. O site Rede Pata não substitui os canais oficiais de denúncia.</p>
+            </details>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="person"></ion-icon>
+                </div>
+                <h2>Conta e publicações</h2>
+            </div>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Como editar uma publicação?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Acesse <a href="conta.html">Minha conta</a>, localize o anúncio ativo e selecione “Editar”. Atualize as informações e salve as alterações.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Posso editar uma publicação encerrada?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Não. Publicações marcadas como encontradas ou adotadas não podem mais ser editadas.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Posso excluir uma publicação?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Sim. Na página <a href="conta.html">Minha conta</a>, selecione “Excluir” no anúncio desejado. A exclusão é permanente.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    Meus dados de contato ficam visíveis?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Os contatos informados no anúncio são exibidos para facilitar a comunicação com o responsável. Evite informar documentos pessoais ou endereço residencial completo. Nesta versão demonstrativa, utilize dados fictícios.</p>
+            </details>
+
+            <details class="faq-item" name="faq">
+                <summary>
+                    O que acontece se eu excluir minha conta?
+                    <ion-icon name="chevron-down"></ion-icon>
+                </summary>
+                <p>Os dados do cadastro e as publicações vinculadas à conta serão removidos do armazenamento local do navegador. Essa ação não poderá ser desfeita.</p>
+            </details>
+        </section>
+
+        <section class="faq-card">
+            <div class="faq-categoria">
+                <div class="faq-icone">
+                    <ion-icon name="book"></ion-icon>
+                </div>
+                <h2>Fontes das orientações</h2>
+            </div>
+            <div class="faq-item">
+                <p>Entrevista com a médica-veterinária Maíra, voluntária da ONG parceira, realizada pela equipe do projeto.</p>
+                <ul>
+                    <li><a href="https://centrodeprotecaoanimal.maua.sp.gov.br/guarda-responsavel/" target="_blank" rel="noopener noreferrer">Centro de Proteção Animal de Mauá — Guarda responsável</a></li>
+                    <li><a href="https://webblu.blumenau.sc.gov.br/secao/perguntas-frequentes-cepread" target="_blank" rel="noopener noreferrer">Prefeitura de Blumenau — Perguntas frequentes sobre proteção animal</a></li>
+                    <li><a href="https://semil.sp.gov.br/denuncia-ambiental/" target="_blank" rel="noopener noreferrer">Governo de São Paulo — Denúncia ambiental</a></li>
+                    <li><a href="https://www.cfmv.gov.br/nota-tecnica-diretrizes-sobre-medidas-de-controle-populacional-de-caes-e-gatos-em-meio-a-desastres-em-massa/comunicacao/noticias/2024/05/28/" target="_blank" rel="noopener noreferrer">CFMV — Diretrizes de cuidado de cães e gatos em desastres</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <nav class="tab-bar">
+        <span class="tab-indicador"></span>
+
+        <a href="index.html" class="tab">
+            <ion-icon name="grid"></ion-icon>
+            <span>Feed</span>
+        </a>
+
+        <a href="adocao.html" class="tab">
+            <ion-icon name="heart"></ion-icon>
+            <span>Adoção</span>
+        </a>
+
+        <a href="sobre.html" class="tab">
+            <ion-icon name="information-circle"></ion-icon>
+            <span>Sobre</span>
+        </a>
+
+        <a href="faq.html" class="tab">
+            <ion-icon name="help-circle"></ion-icon>
+            <span>FAQ</span>
+        </a>
+
+        <a href="conta.html" class="tab">
+            <ion-icon name="person"></ion-icon>
+            <span>Conta</span>
+        </a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,194 @@
+/* estrutura da página */
+.pagina-faq {
+    width: min(92%, 760px);
+}
+
+/* categorias de perguntas */
+.faq-card {
+    padding: 24px;
+    margin-bottom: 22px;
+
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+
+    box-shadow: var(--surface-shadow);
+}
+
+.faq-categoria {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 16px;
+}
+
+.faq-categoria h2 {
+    margin: 0;
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.faq-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    background: var(--surface-green);
+    color: var(--primary-color);
+    border-radius: 12px;
+
+    font-size: 22px;
+}
+
+/* separação entre as perguntas */
+.faq-item {
+    border-top: 1px solid var(--border-color);
+}
+
+/* título da pergunta */
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 17px 0;
+
+    color: var(--text-dark);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    list-style: none;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+/* remove a seta padrão do navegador */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary:hover {
+    color: var(--primary-color);
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px dashed var(--focus-color);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+.faq-item summary ion-icon {
+    flex-shrink: 0;
+
+    color: var(--primary-color);
+
+    font-size: 18px;
+
+    transition: transform 0.2s ease;
+}
+
+/* altera a pergunta quando estiver aberta */
+.faq-item[open] summary {
+    color: var(--primary-color);
+}
+
+/* gira a seta quando a resposta estiver aberta */
+.faq-item[open] summary ion-icon {
+    transform: rotate(180deg);
+}
+
+/* conteúdo das respostas */
+.faq-item p,
+.faq-item ul {
+    margin: 0 0 18px;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.faq-item ul {
+    padding-left: 22px;
+}
+
+.faq-item li {
+    margin-bottom: 5px;
+}
+
+.faq-item a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-underline-offset: 3px;
+}
+
+.faq-item a:hover {
+    color: var(--primary-hover);
+}
+
+/* dispositivos móveis */
+@media (max-width: 650px) {
+    .pagina-faq {
+        width: calc(100% - 30px);
+    }
+
+    .faq-card {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    .faq-categoria {
+        gap: 10px;
+    }
+
+    .faq-categoria h2 {
+        font-size: 16px;
+    }
+
+    .faq-icone {
+        width: 36px;
+        height: 36px;
+        font-size: 19px;
+    }
+
+    .faq-item summary {
+        padding: 15px 0;
+        font-size: 14px;
+    }
+
+    .faq-item p,
+    .faq-item ul {
+        font-size: 13px;
+    }
+}
+
+/* suaviza a abertura e o fechamento das respostas */
+.faq-item {
+    interpolate-size: allow-keywords;
+}
+
+.faq-item::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition:
+        height 0.25s ease,
+        opacity 0.25s ease,
+        content-visibility 0.25s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+    height: auto;
+    opacity: 1;
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Publicar Animal</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/icons/rede-pata.png">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/componentes.css">
+    <link rel="stylesheet" href="./assets/css/publicar.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="./assets/js/global.js" defer></script>
+    <script src="./assets/js/publicar.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="./assets/img/icons/rede-pata2.png" alt="Logo do site Rede Pata.">
+            Rede Pata
+        </a>
+
+        <a href="login.html" class="conta">
+            <ion-icon name="person-circle-outline"></ion-icon>
+            <span id="texto-conta">Entrar</span>
+        </a>
+    </header>
+
+    <main class="pagina pagina-publicar">
+
+        <a href="index.html" class="publicar-voltar" id="publicar-voltar">
+            <ion-icon name="arrow-back"></ion-icon>
+            Voltar
+        </a>
+
+        <section class="publicar-cabecalho">
+            <h1 class="pagina-titulo" id="publicar-titulo">Publicar animal</h1>
+            <p id="publicar-descricao">Preencha as informações para ajudar um animal a encontrar um lar ou retornar para sua família.</p>
+
+            <p class="publicar-campos-obrigatorios">
+                Os campos marcados com <span class="obrigatorio">*</span> são obrigatórios.
+            </p>
+        </section>
+
+        <form id="formPublicar">
+            <section class="publicar-card">
+                <h2>Tipo de publicação <span class="obrigatorio">*</span></h2>
+
+                <p class="publicar-subtitulo" id="publicar-tipo-descricao">
+                    Selecione o motivo desta publicação.
+                </p>
+
+                <div class="publicar-tipos">
+                    <label class="publicar-tipo">
+                        <input type="radio" name="tipo" value="Perdido" checked required>
+
+                        <span>
+                            <ion-icon name="search"></ion-icon>
+                            Perdido
+                        </span>
+                    </label>
+
+                    <label class="publicar-tipo">
+                        <input type="radio" name="tipo" value="Para adoção">
+
+                        <span>
+                            <ion-icon name="heart"></ion-icon>
+                            Para adoção
+                        </span>
+                    </label>
+                </div>
+            </section>
+
+            <section class="publicar-card">
+                <h2>Imagem do animal <span class="obrigatorio">*</span></h2>
+
+                <div class="publicar-imagem">
+                    <ion-icon name="paw-outline"></ion-icon>
+                </div>
+
+                <p class="publicar-aviso">
+                    O envio de imagens ainda não está disponível nesta versão.
+                    Uma imagem provisória será utilizada na publicação.
+                </p>
+            </section>
+
+            <section class="publicar-card">
+                <h2>Informações do animal</h2>
+
+                <div class="publicar-grid">
+                    <div class="publicar-campo">
+                        <label for="inNomeAnimal">Nome do animal</label>
+
+                        <input type="text" id="inNomeAnimal" placeholder="Informe o nome do animal" maxlength="60">
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inEspecie">
+                            Espécie <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="inEspecie" required>
+                            <option value="">Selecione</option>
+                            <option value="Cachorro">Cachorro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inRaca">
+                            Raça <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="inRaca" required disabled>
+                            <option value="">Selecione a espécie primeiro</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo" id="campo-outra-raca" hidden>
+                        <label for="inOutraRaca">
+                            Especifique a raça <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="text" id="inOutraRaca"
+                            placeholder="Informe a raça" maxlength="60" disabled>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inSexo">
+                            Sexo <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="inSexo" required>
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                            <option value="Não informado">Não sei informar</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inIdade">
+                            Idade aproximada <span class="obrigatorio">*</span>
+                        </label>
+
+                        <div class="publicar-idade">
+                            <input type="text" id="inIdade" inputmode="numeric" maxlength="3" placeholder="Ex.: 2" required>
+
+                            <select id="inUnidadeIdade" aria-label="Unidade da idade" required>
+                                <option value="dias">Dias</option>
+                                <option value="meses">Meses</option>
+                                <option value="anos" selected>Anos</option>
+                            </select>
+                        </div>
+
+                        <label class="publicar-checkbox">
+                            <input type="checkbox" id="inIdadeDesconhecida">
+                            <span>Não sei informar</span>
+                        </label>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inPorte">
+                            Porte <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="inPorte" required>
+                            <option value="">Selecione</option>
+                            <option value="Pequeno">Pequeno</option>
+                            <option value="Médio">Médio</option>
+                            <option value="Grande">Grande</option>
+                            <option value="Não informado">Não sei informar</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo campo-completo">
+                        <span class="publicar-label" id="label-cores">
+                            Cor <span class="obrigatorio">*</span>
+                        </span>
+
+                        <p class="publicar-ajuda">
+                            Selecione uma ou mais cores do animal.
+                        </p>
+
+                        <div class="publicar-opcoes" role="group" aria-labelledby="label-cores">
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Branco">
+                                <span>Branco</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Preto">
+                                <span>Preto</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Marrom">
+                                <span>Marrom</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Cinza">
+                                <span>Cinza</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Bege">
+                                <span>Bege</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Caramelo">
+                                <span>Caramelo</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Laranja">
+                                <span>Laranja</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="cor" value="Outra" id="inCorOutra">
+                                <span>Outra</span>
+                            </label>
+                        </div>
+
+                        <p class="publicar-erro" id="erro-cor" role="alert" hidden>
+                            Selecione pelo menos uma cor.
+                        </p>
+                    </div>
+
+                    <div class="publicar-campo campo-completo" id="campo-outra-cor" hidden>
+                        <label for="inOutraCor">
+                            Especifique a cor <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="text" id="inOutraCor" placeholder="Informe a cor" maxlength="40" disabled>
+                    </div>
+
+                    <div class="publicar-campo campo-completo">
+                        <span class="publicar-label" id="label-temperamento">
+                            Temperamento
+                        </span>
+
+                        <p class="publicar-ajuda">
+                            Selecione as características que descrevem o animal.
+                        </p>
+
+                        <div class="publicar-opcoes" role="group" aria-labelledby="label-temperamento">
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Dócil">
+                                <span>Dócil</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Brincalhão">
+                                <span>Brincalhão</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Calmo">
+                                <span>Calmo</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Agitado">
+                                <span>Agitado</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Sociável">
+                                <span>Sociável</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Assustado">
+                                <span>Assustado</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Arisco">
+                                <span>Arisco</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento" value="Agressivo">
+                                <span>Agressivo</span>
+                            </label>
+
+                            <label class="publicar-opcao">
+                                <input type="checkbox" name="temperamento"
+                                    value="Não informado" id="inTemperamentoDesconhecido">
+
+                                <span>Não sei informar</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="publicar-campo campo-completo">
+                        <label for="inCaracteristicas">Características marcantes</label>
+
+                        <textarea id="inCaracteristicas" rows="3" maxlength="500" placeholder="Manchas, cicatrizes, marcas ou outras características que ajudem na identificação."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="publicar-card">
+                <h2>Informações adicionais</h2>
+
+                <div class="publicar-grid">
+                    <div class="publicar-campo">
+                        <label for="inCastrado">Castrado?</label>
+
+                        <select id="inCastrado">
+                            <option value="Não informado">Não sei informar</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inVacinado">Vacinado?</label>
+
+                        <select id="inVacinado">
+                            <option value="Não informado">Não sei informar</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo" id="campo-coleira">
+                        <label for="inColeira">Estava usando coleira?</label>
+
+                        <select id="inColeira">
+                            <option value="Não informado">Não sei informar</option>
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="publicar-card">
+                <h2 id="titulo-ocorrido">Sobre o desaparecimento</h2>
+
+                <div class="publicar-grid">
+                    <div class="publicar-campo">
+                        <label for="inEstado">
+                            Estado <span class="obrigatorio">*</span>
+                        </label>
+
+                        <select id="inEstado" required>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AP">Amapá</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PR">Paraná</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SP" selected>São Paulo</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inCidade">
+                            Cidade <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="text" id="inCidade" placeholder="Informe a cidade" maxlength="80" required>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inBairro">
+                            Bairro <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="text" id="inBairro" placeholder="Informe o bairro" maxlength="80" required>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inLocalDetalhado">Ponto de referência</label>
+
+                        <input type="text" id="inLocalDetalhado" placeholder="Ex.: Próximo à praça central" maxlength="150">
+                    </div>
+
+                    <div class="publicar-campo" id="campo-data">
+                        <label for="inData" id="label-data">
+                            Data do desaparecimento <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="date" id="inData" required>
+                    </div>
+
+                    <div class="publicar-campo" id="campo-horario">
+                        <label for="inHorario">Horário aproximado</label>
+
+                        <input type="time" id="inHorario">
+                    </div>
+
+                    <div class="publicar-campo campo-completo">
+                        <label for="inDescricao">
+                            Descrição <span class="obrigatorio">*</span>
+                        </label>
+
+                        <textarea id="inDescricao" rows="5" maxlength="1000" placeholder="Conte um pouco sobre o ocorrido." required></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="publicar-card">
+                <div class="publicar-secao-cabecalho">
+                    <h2>Informações de contato</h2>
+
+                    <button type="button" class="publicar-restaurar" id="botao-restaurar-contato">
+                        <ion-icon name="refresh-outline"></ion-icon>
+                        Usar meus dados
+                    </button>
+                </div>
+
+                <p class="publicar-subtitulo">
+                    Os dados da sua conta são preenchidos automaticamente, mas podem ser alterados.
+                </p>
+
+                <div class="publicar-grid">
+                    <div class="publicar-campo campo-completo">
+                        <label for="inResponsavel">
+                            Responsável <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="text" id="inResponsavel" placeholder="Nome do responsável" maxlength="100" required>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inTelefoneContato">
+                            Telefone <span class="obrigatorio">*</span>
+                        </label>
+
+                        <input type="tel" id="inTelefoneContato" placeholder="(+55) 00 00000-0000" maxlength="19" inputmode="tel" autocomplete="tel" required>
+                    </div>
+
+                    <div class="publicar-campo">
+                        <label for="inEmailContato">E-mail</label>
+
+                        <input type="email" id="inEmailContato" placeholder="email@exemplo.com" maxlength="150">
+                    </div>
+                </div>
+
+                <div class="publicar-info">
+                    <ion-icon name="information-circle"></ion-icon>
+
+                    <p>
+                        Os dados de contato informados serão exibidos na publicação.
+                        Caso pertençam a outra pessoa ou organização, certifique-se
+                        de possuir autorização para divulgá-los.
+                    </p>
+                </div>
+            </section>
+
+            <section class="publicar-card">
+                <label class="publicar-confirmacao">
+                    <input type="checkbox" id="inConfirmacao" required>
+
+                    <span>
+                        Confirmo que as informações fornecidas são verdadeiras
+                        e que possuo autorização para divulgar os dados de contato
+                        informados nesta publicação.
+                        <span class="obrigatorio">*</span>
+                    </span>
+                </label>
+            </section>
+
+            <div class="publicar-acoes">
+                <a href="index.html" class="publicar-cancelar" id="publicar-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="publicar-enviar" id="publicar-enviar">
+                    <ion-icon name="paw" id="publicar-enviar-icone"></ion-icon>
+                    <span id="publicar-enviar-texto">Publicar animal</span>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <nav class="tab-bar">
+        <span class="tab-indicador"></span>
+
+        <a href="index.html" class="tab">
+            <ion-icon name="grid"></ion-icon>
+            <span>Feed</span>
+        </a>
+
+        <a href="adocao.html" class="tab">
+            <ion-icon name="heart"></ion-icon>
+            <span>Adoção</span>
+        </a>
+
+        <a href="sobre.html" class="tab">
+            <ion-icon name="information-circle"></ion-icon>
+            <span>Sobre</span>
+        </a>
+
+        <a href="faq.html" class="tab">
+            <ion-icon name="help-circle"></ion-icon>
+            <span>FAQ</span>
+        </a>
+
+        <a href="conta.html" class="tab">
+            <ion-icon name="person"></ion-icon>
+            <span>Conta</span>
+        </a>
+    </nav>
+</body>
+</html>

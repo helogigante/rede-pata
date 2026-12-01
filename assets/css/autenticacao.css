@@ -1,0 +1,173 @@
+body {
+    min-height: 100vh;
+    padding: 40px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--background-color);
+
+    animation: aparecer 0.3s ease-out;
+}
+
+.auth-voltar {
+    position: absolute;
+    top: 25px;
+    left: 5%;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.auth-voltar:hover {
+    color: var(--primary-hover);
+}
+
+.auth-voltar ion-icon {
+    font-size: 19px;
+}
+
+/* cartão principal */
+.auth-container {
+    width: min(100%, 440px);
+    padding: 36px;
+
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+
+    box-shadow: var(--surface-shadow);
+}
+
+.auth-container h1 {
+    margin: 0 0 28px;
+
+    color: var(--primary-color);
+    font-size: 28px;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* formulário */
+.auth-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* textos que descrevem os campos */
+.auth-container label {
+    margin-top: 5px;
+
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* campos */
+.auth-container input {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 14px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: var(--surface-soft);
+    color: var(--text-dark);
+
+    font: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-container input::placeholder {
+    color: var(--text-secondary);
+}
+
+.auth-container input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(67, 100, 83, 0.15);
+}
+
+/* botão principal */
+.auth-container button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: var(--primary-color);
+    color: white;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.auth-container button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.auth-container button:active {
+    transform: translateY(0);
+}
+
+/* texto de navegação entre as páginas */
+.auth-alternativa {
+    margin: 24px 0 0;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    text-align: center;
+}
+
+.auth-alternativa a {
+    color: var(--primary-color);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-alternativa a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+/* dispositivos móveis */
+@media (max-width: 480px) {
+    body.pagina-autenticacao {
+        padding: 75px 16px 25px;
+    }
+
+    .auth-voltar {
+        top: 22px;
+        left: 20px;
+    }
+
+    .auth-container {
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+
+    .auth-container h1 {
+        font-size: 25px;
+    }
+}

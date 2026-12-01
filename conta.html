@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Conta</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/icons/rede-pata.png">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/componentes.css">
+    <link rel="stylesheet" href="./assets/css/conta.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="./assets/js/global.js" defer></script>
+    <script src="./assets/js/conta.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="./assets/img/icons/rede-pata2.png" alt="Logo do site Rede Pata.">
+            Rede Pata
+        </a>
+
+        <a href="conta.html" class="conta">
+            <ion-icon name="person-circle"></ion-icon>
+            <span id="texto-conta">Entrar</span>
+        </a>
+    </header>
+
+    <main class="pagina pagina-conta">
+
+        <section class="conta-cabecalho">
+            <h1 class="pagina-titulo">Minha conta</h1>
+            <p>Gerencie suas informações e acompanhe suas publicações.</p>
+        </section>
+
+        <section class="conta-card">
+            <div class="conta-perfil">
+                <div class="conta-avatar">
+                    <ion-icon name="person"></ion-icon>
+                </div>
+
+                <div class="conta-identificacao">
+                    <h2 id="conta-nome">Nome do usuário</h2>
+                    <p id="conta-email">email@exemplo.com</p>
+                </div>
+            </div>
+
+            <div class="conta-divisor"></div>
+
+            <div class="conta-secao">
+                <h2>Meus dados</h2>
+
+                <div class="conta-dados" id="visualizar-dados">
+                    <div class="conta-dado">
+                        <span>Nome</span>
+                        <p id="dado-nome">-</p>
+                    </div>
+
+                    <div class="conta-dado">
+                        <span>E-mail</span>
+                        <p id="dado-email">-</p>
+                    </div>
+
+                    <div class="conta-dado">
+                        <span>Telefone</span>
+                        <p id="dado-telefone">-</p>
+                    </div>
+                </div>
+
+                <div class="conta-dados-acoes" id="conta-dados-acoes">
+                    <button type="button" class="conta-publicacao-botao" id="botao-editar-dados" aria-expanded="false" aria-controls="formEditarDados">
+                        <ion-icon name="create-outline"></ion-icon>
+                        Editar dados
+                    </button>
+
+                    <button type="button" class="conta-publicacao-botao" id="botao-alterar-senha" aria-expanded="false" aria-controls="formAlterarSenha">
+                        <ion-icon name="lock-closed-outline"></ion-icon>
+                        Alterar senha
+                    </button>
+                </div>
+
+                <form class="conta-formulario" id="formEditarDados" hidden>
+                    <div class="conta-formulario-campo">
+                        <label for="inEditarNome">Nome <span class="obrigatorio">*</span></label>
+                        <input type="text" id="inEditarNome" maxlength="100" autocomplete="name" required>
+                    </div>
+
+                    <div class="conta-formulario-campo">
+                        <label for="inEditarEmail">E-mail <span class="obrigatorio">*</span></label>
+                        <input type="email" id="inEditarEmail" maxlength="150" autocomplete="email" required>
+                    </div>
+
+                    <div class="conta-formulario-campo">
+                        <label for="inEditarTelefone">Telefone <span class="obrigatorio">*</span></label>
+                        <input type="tel" id="inEditarTelefone" placeholder="(+55) 00 00000-0000" maxlength="19" inputmode="tel" autocomplete="tel" required>
+                    </div>
+
+                    <div class="conta-formulario-acoes">
+                        <button type="button" class="conta-publicacao-botao" id="cancelar-edicao">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="conta-salvar">
+                            <ion-icon name="checkmark-circle"></ion-icon>
+                            Salvar alterações
+                        </button>
+                    </div>
+                </form>
+
+                <form class="conta-formulario conta-formulario-senha" id="formAlterarSenha" hidden>
+                    <div class="conta-formulario-campo">
+                        <label for="inSenhaAtual">Senha atual <span class="obrigatorio">*</span></label>
+                        <input type="password" id="inSenhaAtual" autocomplete="current-password" required>
+                    </div>
+
+                    <div class="conta-formulario-campo">
+                        <label for="inNovaSenha">Nova senha <span class="obrigatorio">*</span></label>
+                        <input type="password" id="inNovaSenha" minlength="6" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="conta-formulario-campo">
+                        <label for="inConfirmarNovaSenha">Confirmar nova senha <span class="obrigatorio">*</span></label>
+                        <input type="password" id="inConfirmarNovaSenha" minlength="6" autocomplete="new-password" required>
+                    </div>
+
+                    <div class="conta-formulario-acoes">
+                        <button type="button" class="conta-publicacao-botao" id="cancelar-senha">
+                            Cancelar
+                        </button>
+
+                        <button type="submit" class="conta-salvar">
+                            <ion-icon name="checkmark-circle"></ion-icon>
+                            Alterar senha
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="conta-card">
+            <div class="conta-secao-titulo">
+                <div>
+                    <h2>Minhas publicações</h2>
+                    <p>Gerencie os animais que você publicou.</p>
+                </div>
+
+                <div class="conta-secao-acoes">
+                    <span class="conta-contador" id="total-publicacoes">0</span>
+
+                    <a href="publicar.html" class="botao-publicar">
+                        <ion-icon name="add-circle"></ion-icon>
+                        Publicar animal
+                    </a>
+                </div>
+            </div>
+
+            <div class="conta-publicacoes" id="minhas-publicacoes"></div>
+
+            <div class="conta-publicacoes-vazias" id="publicacoes-vazias" hidden>
+                <ion-icon name="paw-outline"></ion-icon>
+                <h3>Você ainda não tem publicações</h3>
+                <p>Quando você cadastrar um animal, suas publicações aparecerão aqui.</p>
+            </div>
+        </section>
+
+        <section class="conta-card conta-acoes">
+            <h2>Opções da conta</h2>
+
+            <button type="button" class="conta-acao" id="botao-sair">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <span>Sair da conta</span>
+            </button>
+
+            <button type="button" class="conta-acao conta-acao-excluir" id="botao-excluir">
+                <ion-icon name="trash-outline"></ion-icon>
+                <span>Excluir minha conta</span>
+            </button>
+        </section>
+    </main>
+
+    <dialog class="conta-modal" id="modal-excluir-conta" aria-labelledby="titulo-excluir-conta">
+        <div class="conta-modal-icone">
+            <ion-icon name="warning"></ion-icon>
+        </div>
+
+        <h2 id="titulo-excluir-conta">Excluir minha conta</h2>
+
+        <p class="conta-modal-descricao">
+            Todos os dados da sua conta e suas publicações serão excluídos permanentemente. Essa ação não poderá ser desfeita.
+        </p>
+
+        <form class="conta-formulario" id="formExcluirConta">
+            <div class="conta-formulario-campo">
+                <label for="inSenhaExcluir">Confirme sua senha atual <span class="obrigatorio">*</span></label>
+                <input type="password" id="inSenhaExcluir" autocomplete="current-password" required>
+            </div>
+
+            <div class="conta-formulario-acoes">
+                <button type="button" class="conta-publicacao-botao" id="cancelar-exclusao">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="conta-salvar conta-excluir-definitivo">
+                    <ion-icon name="trash-outline"></ion-icon>
+                    Excluir definitivamente
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <nav class="tab-bar">
+        <span class="tab-indicador"></span>
+
+        <a href="index.html" class="tab">
+            <ion-icon name="grid"></ion-icon>
+            <span>Feed</span>
+        </a>
+
+        <a href="adocao.html" class="tab">
+            <ion-icon name="heart"></ion-icon>
+            <span>Adoção</span>
+        </a>
+
+        <a href="sobre.html" class="tab">
+            <ion-icon name="information-circle"></ion-icon>
+            <span>Sobre</span>
+        </a>
+
+        <a href="faq.html" class="tab">
+            <ion-icon name="help-circle"></ion-icon>
+            <span>FAQ</span>
+        </a>
+
+        <a href="conta.html" class="tab">
+            <ion-icon name="person"></ion-icon>
+            <span>Conta</span>
+        </a>
+    </nav>
+</body>
+</html>

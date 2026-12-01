@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/icons/rede-pata.png">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/componentes.css">
+    <link rel="stylesheet" href="./assets/css/autenticacao.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
+    <script src="./assets/js/global.js" defer></script>
+    <script src="./assets/js/autenticacao.js" defer></script>
+</head>
+
+<body>
+    <a href="login.html" class="auth-voltar">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+        Voltar
+    </a>
+
+    <div class="auth-container">
+        <h1>Criar Conta</h1>
+
+        <form id="formCadastro">
+            <label for="inNome">Nome:</label>
+            <input type="text" id="inNome" placeholder="Digite seu nome" required>
+
+            <label for="inEmail">E-mail:</label>
+            <input type="email" id="inEmail" placeholder="Digite seu e-mail" required>
+
+            <label for="inSenha">Senha:</label>
+            <input type="password" id="inSenha" placeholder="Digite sua senha" required>
+
+            <label for="inConfirmarSenha">Confirmar senha:</label>
+            <input type="password" id="inConfirmarSenha" placeholder="Confirme sua senha" required>
+
+            <label for="inTelefone">Telefone:</label>
+            <input type="tel" id="inTelefone" placeholder="(+55) 00 00000-0000" maxlength="19" inputmode="tel" autocomplete="tel" value="(+55)" required>
+
+            <button type="submit">Cadastrar</button>
+        </form>
+
+        <p class="auth-alternativa">
+            Já tem uma conta? <a href="login.html">Fazer login</a>
+        </p>
+    </div>
+</body>
+</html>

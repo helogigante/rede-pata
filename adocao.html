@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Adoção</title>
+
+    <link rel="icon" type="image/png" href="./assets/img/icons/rede-pata.png">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/componentes.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="module" src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"> </script>
+    <script nomodule src="https://unpkg.com/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- "defer" serve para carregar o script depois do HTML -->
+    <script src="./assets/js/global.js" defer></script>
+    <script src="./assets/js/animais.js" defer></script>
+    <script src="./assets/js/feed.js" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="index.html" class="logo">
+            <img src="./assets/img/icons/rede-pata2.png" alt="Logo do site Rede Pata.">
+            Rede Pata
+        </a>
+
+        <a href="login.html" class="conta">
+            <ion-icon name="person-circle"></ion-icon>
+            <span id="texto-conta">Entrar</span>
+        </a>
+    </header>
+
+    <main class="pagina">
+        <section class="pagina-cabecalho">
+            <div class="pagina-titulo">
+                <h1>Encontre um novo amigo</h1>
+                <p>Conheça os animais disponíveis para adoção e ofereça um novo lar.</p>
+            </div>
+
+            <a href="publicar.html" class="botao-publicar">
+                <ion-icon name="add-circle"></ion-icon>
+                Publicar animal
+            </a>
+        </section>
+
+        <div class="busca">
+            <ion-icon name="search"></ion-icon>
+            <input type="search" id="busca" aria-label="Buscar animais" placeholder="Buscar por nome, espécie ou local">
+        </div>
+
+        <section class="filtros">
+            <!-- executa uma função js ao clicar; envia a categoria escolhida e o próprio botão clicado -->
+            <button class="filtro ativo" onclick="filtrar('Todos', this)">
+                Todos
+            </button>
+
+            <button class="filtro" onclick="filtrar('Cachorro', this)">
+                Cachorros
+            </button>
+
+            <button class="filtro" onclick="filtrar('Gato', this)">
+                Gatos
+            </button>
+
+            <button class="filtro" onclick="filtrar('Outro', this)">
+                Outros
+            </button>
+        </section>
+
+        <p class="contador" id="contador"></p>
+
+        <section class="cards-grid">
+            <!-- os cards são criados automaticamente pelo feed.js a partir dos dados de animais.js. -->
+            <!-- também são criados cards a partir das publicações salvas no localStorage -->
+        </section>
+
+        <div class="estado-vazio" id="estado-vazio" hidden>
+            <ion-icon name="paw-outline"></ion-icon>
+            <h2>Nenhum animal disponível para adoção</h2>
+            <p>Tente outra busca ou mude o filtro.</p>
+        </div>
+    </main>
+
+    <!-- card do animal -->
+    <div class="modal-overlay" id="modal-animal">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+            <button class="modal-fechar" id="fechar-modal" aria-label="Fechar janela">
+                <ion-icon name="close"></ion-icon>
+            </button>
+
+            <div class="modal-imagem">
+                <img id="modal-imagem" alt="Foto do animal" hidden>
+
+                <div class="imagem-ausente" id="modal-imagem-ausente">
+                    <ion-icon name="paw-outline"></ion-icon>
+                </div>
+
+                <span id="modal-etiqueta" class="etiqueta"></span>
+            </div>
+
+            <div class="modal-conteudo">
+                <section class="modal-titulo">
+                    <h2 id="modal-nome"></h2>
+
+                    <p class="modal-localizacao">
+                        <ion-icon name="location"></ion-icon>
+                        <span id="modal-local"></span>
+                    </p>
+                </section>
+
+                <section class="modal-secao">
+                    <h3>Identificação</h3>
+
+                    <div class="modal-detalhes">
+                        <div class="detalhe-item">
+                            <span>Espécie</span>
+                            <strong id="modal-especie"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Raça</span>
+                            <strong id="modal-raca"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Sexo</span>
+                            <strong id="modal-sexo"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Idade aproximada</span>
+                            <strong id="modal-idade"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Porte</span>
+                            <strong id="modal-porte"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Cor</span>
+                            <strong id="modal-cor"></strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="modal-secao">
+                    <h3>Informações adicionais</h3>
+
+                    <div class="modal-detalhes">
+                        <div class="detalhe-item">
+                            <span>Castrado</span>
+                            <strong id="modal-castrado"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Vacinado</span>
+                            <strong id="modal-vacinado"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Temperamento</span>
+                            <strong id="modal-temperamento"></strong>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="modal-secao">
+                    <h3 id="modal-titulo-ocorrido">Sobre a adoção</h3>
+
+                    <div class="informacao-ocorrido">
+                        <div class="detalhe-item">
+                            <span>Cidade</span>
+                            <strong id="modal-cidade"></strong>
+                        </div>
+
+                        <div class="detalhe-item">
+                            <span>Bairro</span>
+                            <strong id="modal-bairro"></strong>
+                        </div>
+
+                        <div class="detalhe-item detalhe-completo" id="detalhe-local">
+                            <span>Ponto de referência</span>
+                            <strong id="modal-local-detalhado"></strong>
+                        </div>
+                    </div>
+
+                    <div class="modal-texto">
+                        <h4>Descrição</h4>
+                        <p id="modal-descricao"></p>
+                    </div>
+
+                    <div class="modal-texto" id="secao-caracteristicas">
+                        <h4>Características do animal</h4>
+                        <p id="modal-caracteristicas"></p>
+                    </div>
+                </section>
+
+                <section class="modal-contato">
+                    <h3>Contato do responsável</h3>
+                    <p class="contato-nome" id="modal-responsavel"></p>
+
+                    <div class="contato-dados">
+                        <p id="modal-telefone-texto"></p>
+                        <p id="modal-email-texto"></p>
+                    </div>
+
+                    <div class="contato-botoes">
+                        <!-- "noopener noreferrer" serve para segurança de navegação, ou seja, impede que a página aberta consiga acessar a página de origem e também não envia informações de referência para o site externo -->
+                        <a id="botao-whatsapp" class="botao-contato whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+                            <ion-icon name="logo-whatsapp"></ion-icon>
+                            WhatsApp
+                        </a>
+
+                        <a id="botao-ligar" class="botao-contato ligar" href="#">
+                            <ion-icon name="call"></ion-icon>
+                            Ligar
+                        </a>
+
+                        <a id="botao-email" class="botao-contato email" href="#">
+                            <ion-icon name="mail"></ion-icon>
+                            E-mail
+                        </a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <nav class="tab-bar">
+        <span class="tab-indicador"></span>
+
+        <a href="index.html" class="tab">
+            <ion-icon name="grid"></ion-icon>
+            <span>Feed</span>
+        </a>
+
+        <a href="adocao.html" class="tab">
+            <ion-icon name="heart"></ion-icon>
+            <span>Adoção</span>
+        </a>
+
+        <a href="sobre.html" class="tab">
+            <ion-icon name="information-circle"></ion-icon>
+            <span>Sobre</span>
+        </a>
+
+        <a href="faq.html" class="tab">
+            <ion-icon name="help-circle"></ion-icon>
+            <span>FAQ</span>
+        </a>
+
+        <a href="conta.html" class="tab">
+            <ion-icon name="person"></ion-icon>
+            <span>Conta</span>
+        </a>
+    </nav>
+</body>
+</html>

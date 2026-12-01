@@ -1,0 +1,653 @@
+.pagina-conta {
+    width: min(92%, 760px);
+    margin: 0 auto;
+    padding: 40px 0 130px;
+}
+
+.conta-cabecalho {
+    margin-bottom: 28px;
+}
+
+.conta-cabecalho p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.conta-card {
+    padding: 26px;
+    margin-bottom: 22px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--surface-shadow);
+}
+
+/* identificação do usuário */
+.conta-perfil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.conta-avatar {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--surface-green);
+    border-radius: 50%;
+    color: var(--primary-color);
+}
+
+.conta-avatar ion-icon {
+    font-size: 36px;
+}
+
+.conta-identificacao h2 {
+    color: var(--text-dark);
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.conta-identificacao p {
+    margin-top: 3px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* divisão entre seções */
+.conta-divisor {
+    height: 1px;
+    margin: 24px 0;
+    background: var(--border-color);
+}
+
+/* dados do usuário */
+.conta-secao h2,
+.conta-acoes h2 {
+    margin-bottom: 18px;
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.conta-dados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.conta-dado span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.conta-dado p {
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* seção das publicações */
+.conta-secao-titulo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.conta-secao-titulo h2 {
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.conta-secao-titulo p {
+    margin-top: 4px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.conta-contador {
+    min-width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    background: var(--surface-green);
+    border-radius: 20px;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.conta-secao-acoes {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.conta-secao-acoes .botao-publicar {
+    box-shadow: none;
+}
+
+/* estado vazio das publicações */
+.conta-publicacoes-vazias {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 15px 15px;
+    text-align: center;
+}
+
+.conta-publicacoes-vazias > ion-icon {
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    font-size: 42px;
+}
+
+.conta-publicacoes-vazias h3 {
+    color: var(--text-dark);
+    font-size: 16px;
+}
+
+.conta-publicacoes-vazias p {
+    max-width: 390px;
+    margin: 7px 0 18px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* lista de publicações do usuário */
+.conta-publicacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.conta-publicacoes:not(:empty) {
+    margin-top: 22px;
+}
+
+.conta-publicacoes-vazias[hidden] {
+    display: none;
+}
+
+/* card de cada publicação */
+.conta-publicacao {
+    padding: 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--surface-color);
+}
+
+.conta-publicacao-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.conta-publicacao-imagem {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.conta-publicacao-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.conta-publicacao-imagem ion-icon {
+    color: var(--secondary-color);
+    font-size: 40px;
+}
+
+.conta-publicacao-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.conta-publicacao-info h3 {
+    margin: 7px 0 4px;
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.conta-publicacao-info p {
+    margin: 4px 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.conta-publicacao-info small {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+/* status da publicação */
+.conta-publicacao-status {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: var(--surface-green);
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.conta-publicacao-status.perdido {
+    background: #FFF0E8;
+    color: var(--perdido-color);
+}
+
+.conta-publicacao-status.encerrado {
+    background: var(--surface-secondary);
+    color: var(--text-secondary);
+}
+
+/* botões de gerenciamento da publicação */
+.conta-publicacao-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.conta-publicacao-botao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--primary-color);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.conta-publicacao-botao ion-icon {
+    font-size: 17px;
+}
+
+.conta-publicacao-botao:hover {
+    background: var(--surface-green);
+}
+
+.conta-publicacao-concluir {
+    grid-column: 1 / -1;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.conta-publicacao-concluir:hover {
+    background: var(--primary-hover);
+}
+
+.conta-publicacao-excluir {
+    background: #FFF5F2;
+    border-color: #F0D8CF;
+    color: var(--perdido-color);
+}
+
+.conta-publicacao-excluir:hover {
+    background: #FBE8E1;
+}
+
+.conta-publicacao-botao:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* opções da conta */
+.conta-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.conta-acoes h2 {
+    margin-bottom: 8px;
+}
+
+.conta-acao {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.conta-acao ion-icon {
+    font-size: 21px;
+}
+
+.conta-acao:hover {
+    background: var(--surface-green);
+}
+
+.conta-acao-excluir {
+    margin-top: 5px;
+    background: #FFF5F2;
+    border-color: #F0D8CF;
+    color: #A9532B;
+}
+
+.conta-acao-excluir:hover {
+    background: #FBE8E1;
+}
+
+/* cabeçalho dos dados pessoais */
+.conta-dados-acoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.conta-dados-acoes button {
+    min-height: 42px;
+}
+
+.conta-dados-acoes button[aria-expanded="true"] {
+    background: var(--surface-green);
+    border-color: var(--secondary-color);
+}
+
+/* formulário de edição da conta */
+.conta-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: aparecer 0.25s ease-out;
+}
+
+.conta-formulario-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.conta-formulario-campo label {
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.conta-formulario-campo input {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.conta-formulario-campo input:focus {
+    background: var(--surface-color);
+    border-color: var(--focus-color);
+    outline: 1px solid var(--focus-color);
+}
+
+.conta-formulario-aviso {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* botões dos formulários */
+.conta-formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.conta-salvar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    border-radius: 9px;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.conta-salvar:hover {
+    background: var(--primary-hover);
+}
+
+.conta-salvar ion-icon {
+    font-size: 18px;
+}
+
+/* formulário de alteração da senha */
+.conta-formulario-senha {
+    padding: 18px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.conta-formulario-senha input {
+    background: var(--surface-color);
+}
+
+/* oculta os elementos durante a edição */
+.conta-formulario[hidden], .conta-dados[hidden], .conta-dados-acoes[hidden] {
+    display: none;
+}
+
+/* janela de exclusão da conta */
+.conta-modal {
+    width: min(92%, 460px);
+    max-height: 90vh;
+    padding: 26px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    color: var(--text-dark);
+    box-shadow: var(--surface-shadow);
+    overflow-y: auto;
+}
+
+.conta-modal[open] {
+    animation: aparecer 0.25s ease-out;
+}
+
+.conta-modal::backdrop {
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.conta-modal-icone {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    background: #FFF0E8;
+    color: var(--perdido-color);
+    border-radius: 50%;
+    font-size: 28px;
+}
+
+.conta-modal h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.conta-modal-descricao {
+    margin: 0 0 22px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.conta-excluir-definitivo {
+    background: var(--perdido-color);
+    border-color: var(--perdido-color);
+}
+
+.conta-excluir-definitivo:hover {
+    background: #8E4423;
+}
+
+/* dispositivos móveis */
+@media (max-width: 600px) {
+    .pagina-conta {
+        padding-top: 28px;
+    }
+
+    .conta-card {
+        padding: 20px;
+    }
+
+    .conta-dados {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .conta-perfil {
+        gap: 13px;
+    }
+
+    .conta-avatar {
+        width: 58px;
+        height: 58px;
+    }
+
+    .conta-avatar ion-icon {
+        font-size: 30px;
+    }
+
+    .conta-identificacao h2 {
+        font-size: 18px;
+    }
+
+    .conta-publicacao {
+        padding: 12px;
+    }
+
+    .conta-publicacao-conteudo {
+        gap: 12px;
+    }
+
+    .conta-publicacao-imagem {
+        width: 76px;
+        height: 76px;
+    }
+
+    .conta-publicacao-imagem ion-icon {
+        font-size: 32px;
+    }
+
+    .conta-publicacao-info h3 {
+        font-size: 16px;
+    }
+
+    .conta-publicacao-botao {
+        font-size: 12px;
+    }
+
+    .conta-secao-titulo {
+        flex-wrap: wrap;
+    }
+
+    .conta-secao-acoes {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .conta-secao-acoes .botao-publicar {
+        flex: none;
+        padding: 8px 12px;
+        font-size: 12px;
+        border-radius: 8px;
+    }
+
+    .conta-secao-acoes .botao-publicar ion-icon {
+        font-size: 16px;
+    }
+
+    .conta-secao-acoes .conta-contador {
+        min-width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+
+    .conta-formulario-acoes {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .conta-formulario-senha {
+        padding: 14px;
+        margin-top: 16px;
+    }
+
+    .conta-modal {
+        padding: 20px;
+    }
+
+    .conta-dados-acoes {
+        gap: 8px;
+    }
+
+    .conta-modal .conta-formulario-acoes {
+        grid-template-columns: 1fr;
+    }
+}

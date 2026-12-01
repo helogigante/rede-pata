@@ -1,0 +1,341 @@
+:root {
+    /* cores principais */
+    --background-color: #F5F7F2;
+    --primary-color: #436453;
+    --primary-hover: #587966;
+    --secondary-color: #A8BDAE;
+    --accent-color: #D99B72;
+
+    /* status dos animais */
+    --perdido-color: #A9532B;
+
+    /* textos */
+    --text-color: #FFFDF8;
+    --text-dark: #303B34;
+    --text-secondary: #66736A;
+
+    /* superfícies (elementos que podem ser clicados) */
+    --surface-color: #FFFFFF;
+    --surface-secondary: #F2F0E9;
+    --surface-green: #E5EDE6;
+    --surface-soft: #F4F7F2;
+
+    /* bordas e sombras */
+    --border-color: #E1E7DF;
+    --border-soft: #DCE8DC;
+    --surface-shadow: 0 6px 20px rgba(48, 59, 52, 0.10);
+    --focus-color: #436453;
+}
+
+/* geral */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background-color);
+    color: var(--text-dark);
+    font-family: "Nunito", Arial, Helvetica, sans-serif;
+}
+
+/* padroniza a fonte dos elementos de formulário */
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* acessibilidade */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px dashed var(--focus-color);
+    outline-offset: 4px;
+}
+
+/* quem pediu menos movimento no sistema não vê nenhuma animação */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* barra no topo */
+.navbar {
+    width: 100%;
+    min-height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 5%;
+
+    background: var(--primary-color);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.logo img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.conta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: opacity 0.2s ease;
+}
+
+.conta:hover {
+    opacity: 0.8;
+}
+
+.conta ion-icon {
+    font-size: 24px;
+}
+
+/* bottom bar */
+.tab-bar {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: min(94%, 550px);
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 8px 12px;
+
+    background: rgba(255, 255, 255, 0.98);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+
+    box-shadow:
+        0 8px 30px rgba(48, 59, 52, 0.18),
+        0 2px 8px rgba(48, 59, 52, 0.08);
+
+    z-index: 1000;
+}
+
+/* indicador deslizante */
+.tab-indicador {
+    position: absolute;
+
+    top: 8px;
+    bottom: 8px;
+    left: 12px;
+
+    width: calc((100% - 24px) / 5);
+
+    background: var(--primary-color);
+    border-radius: 17px;
+
+    transform: translateX(0);
+
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    pointer-events: none;
+}
+
+/* abas */
+.tab {
+    position: relative;
+    z-index: 1;
+
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+    padding: 9px 8px;
+
+    color: var(--text-secondary);
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+.tab ion-icon {
+    font-size: 23px;
+}
+
+.tab span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* aba selecionada */
+.tab.ativo {
+    color: white;
+}
+
+/* efeito ao passar o mouse */
+.tab:hover:not(.ativo) {
+    color: var(--primary-color);
+}
+
+/* ajuste para celular */
+@media (max-width: 480px) {
+    .tab-bar {
+        width: 96%;
+        bottom: 10px;
+        min-height: 68px;
+        padding: 5px;
+    }
+
+    .tab-indicador {
+        left: 5px;
+        top: 5px;
+        bottom: 5px;
+        width: calc((100% - 10px) / 5);
+    }
+
+    .tab {
+        padding: 8px 3px;
+    }
+
+    .tab ion-icon {
+        font-size: 21px;
+    }
+
+    .tab span {
+        font-size: 10px;
+    }
+}
+
+/* aqui é a estrutura da página */
+.pagina {
+    width: min(90%, 1250px);
+    margin: 0 auto;
+
+    /* o espaço de baixo evita que a barra inferior cubra o conteúdo */
+    padding: 38px 0 130px;
+}
+
+/* seção de título e botões */
+.pagina-cabecalho {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 28px;
+    padding: 28px 30px;
+
+    background: var(--surface-green);
+    border: 1px solid var(--border-soft);
+    border-radius: 22px;
+}
+
+/* círculo na parte de publicar animal */
+.pagina-cabecalho::after {
+    content: "";
+    position: absolute;
+    right: -50px;
+    top: -60px;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    background: var(--accent-color);
+    opacity: 0.18;
+
+    pointer-events: none;
+}
+
+.pagina-cabecalho > * {
+    position: relative;
+    z-index: 1;
+}
+
+.pagina-titulo h1 {
+    margin: 0 0 8px;
+
+    color: var(--text-dark);
+
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.pagina-titulo p {
+    max-width: 520px;
+    margin: 0;
+
+    color: var(--text-secondary);
+
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* entrada suave do conteúdo da página */
+.pagina {
+    animation: aparecer 0.3s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* dispositivos móveis */
+@media (max-width: 650px) {
+    .pagina {
+        width: calc(100% - 30px);
+        padding-top: 28px;
+    }
+
+    .pagina-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        padding: 22px 20px;
+    }
+
+    .pagina-cabecalho .botao-publicar {
+        width: 100%;
+    }
+}

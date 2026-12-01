@@ -1,0 +1,504 @@
+.pagina-publicar {
+    width: min(92%, 760px);
+    margin: 0 auto;
+    padding: 32px 0 130px;
+}
+
+.publicar-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.publicar-voltar:hover {
+    color: var(--primary-hover);
+}
+
+.publicar-cabecalho {
+    margin-bottom: 28px;
+}
+
+.publicar-cabecalho p {
+    margin-top: 6px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.publicar-cabecalho .publicar-campos-obrigatorios {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+/* cartões do formulário */
+.publicar-card {
+    padding: 26px;
+    margin-bottom: 22px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--surface-shadow);
+}
+
+.publicar-card h2 {
+    margin-bottom: 18px;
+    color: var(--text-dark);
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.publicar-subtitulo {
+    margin-top: -10px;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* seleção do tipo de publicação */
+.publicar-tipos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.publicar-tipo {
+    position: relative;
+    cursor: pointer;
+}
+
+/* bloqueia a alteração do tipo durante a edição */
+.publicar-tipo input:disabled + span {
+    cursor: not-allowed;
+}
+
+.publicar-tipo input:disabled:not(:checked) + span {
+    opacity: 0.5;
+}
+
+.publicar-tipo input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.publicar-tipo span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 100px;
+    padding: 16px 10px;
+    background: var(--surface-soft);
+    border: 2px solid var(--border-color);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.publicar-tipo ion-icon {
+    font-size: 27px;
+}
+
+.publicar-tipo:hover span {
+    background: var(--surface-green);
+}
+
+.publicar-tipo input:checked + span {
+    background: var(--surface-green);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.publicar-tipo input:focus-visible + span {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+/* representação do animal sem imagem */
+.publicar-imagem {
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-soft);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+.publicar-imagem ion-icon {
+    color: var(--secondary-color);
+    font-size: 64px;
+}
+
+.publicar-aviso {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* organização dos campos */
+.publicar-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.publicar-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.publicar-campo label,
+.publicar-label {
+    color: var(--text-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.publicar-campo input:not([type="checkbox"]):not([type="radio"]),
+.publicar-campo select,
+.publicar-campo textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px 13px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.publicar-campo input:not([type="checkbox"]):not([type="radio"]):focus,
+.publicar-campo select:focus,
+.publicar-campo textarea:focus {
+    background: var(--surface-color);
+    border-color: var(--focus-color);
+}
+
+.publicar-campo input::placeholder,
+.publicar-campo textarea::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
+.publicar-campo textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.publicar-campo input[readonly] {
+    background: var(--surface-green);
+    color: var(--text-secondary);
+    cursor: default;
+}
+
+.publicar-campo input:disabled,
+.publicar-campo select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.publicar-ajuda {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* seleção da idade do animal */
+.publicar-idade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.publicar-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 3px;
+    cursor: pointer;
+}
+
+.publicar-checkbox input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--primary-color);
+}
+
+.publicar-checkbox span {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* seleção de cores e temperamentos */
+.publicar-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.publicar-opcao {
+    position: relative;
+    cursor: pointer;
+}
+
+.publicar-opcao input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.publicar-opcao span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.publicar-opcao:hover span {
+    background: var(--surface-green);
+}
+
+.publicar-opcao input:checked + span {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--text-color);
+}
+
+.publicar-opcao input:focus-visible + span {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 3px;
+}
+
+.publicar-erro {
+    margin-top: 3px;
+    color: #C0392B;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* campos ocultados conforme o tipo da publicação */
+.publicar-campo[hidden],
+.publicar-erro[hidden] {
+    display: none;
+}
+
+/* cabeçalho das informações de contato */
+.publicar-secao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.publicar-secao-cabecalho h2 {
+    margin-bottom: 0;
+}
+
+.publicar-restaurar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: var(--surface-green);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.publicar-restaurar ion-icon {
+    font-size: 16px;
+}
+
+.publicar-restaurar:hover {
+    background: var(--secondary-color);
+}
+
+/* aviso sobre os dados de contato */
+.publicar-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 22px;
+    padding: 14px;
+    background: var(--surface-green);
+    border-radius: 10px;
+    color: var(--primary-color);
+}
+
+.publicar-info ion-icon {
+    flex-shrink: 0;
+    font-size: 21px;
+}
+
+.publicar-info p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* confirmação das informações */
+.publicar-confirmacao {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--text-dark);
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.publicar-confirmacao input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    accent-color: var(--primary-color);
+}
+
+/* botões do formulário */
+.publicar-acoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.publicar-cancelar,
+.publicar-enviar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.publicar-cancelar {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.publicar-cancelar:hover {
+    background: var(--surface-green);
+    color: var(--primary-color);
+}
+
+.publicar-enviar {
+    background: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    color: white;
+}
+
+.publicar-enviar ion-icon {
+    font-size: 19px;
+}
+
+.publicar-enviar:hover {
+    background: var(--primary-hover);
+}
+
+/* dispositivos móveis */
+@media (max-width: 600px) {
+
+    .pagina-publicar {
+        padding-top: 24px;
+    }
+
+    .publicar-card {
+        padding: 20px;
+    }
+
+    .publicar-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .publicar-tipos {
+        gap: 8px;
+    }
+
+    .publicar-tipo span {
+        min-height: 90px;
+        padding: 12px 5px;
+        font-size: 13px;
+    }
+
+    .publicar-tipo ion-icon {
+        font-size: 23px;
+    }
+
+    .publicar-imagem {
+        min-height: 150px;
+    }
+
+    .publicar-opcao span {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .publicar-secao-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .publicar-acoes {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+    }
+
+    .publicar-cancelar,
+    .publicar-enviar {
+        padding: 13px 10px;
+    }
+}

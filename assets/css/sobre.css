@@ -1,0 +1,270 @@
+/* estrutura da página */
+.pagina-sobre {
+    width: min(92%, 1000px);
+}
+
+/* cards informativos */
+.sobre-card {
+    padding: 28px;
+    margin-bottom: 22px;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: var(--surface-shadow);
+}
+
+/* cabeçalho de cada seção */
+.sobre-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.sobre-cabecalho h2 {
+    margin: 0;
+    color: var(--primary-color);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.sobre-icone {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--surface-green);
+    color: var(--primary-color);
+    border-radius: 12px;
+    font-size: 23px;
+}
+
+/* organização dos textos e imagens */
+.sobre-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: start;
+    gap: 28px;
+}
+
+/* inverte a posição da imagem */
+.sobre-inverter {
+    grid-template-columns: 280px minmax(0, 1fr);
+}
+
+.sobre-inverter > .sobre-imagens {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.sobre-inverter .sobre-texto {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* textos informativos */
+.sobre-texto h3 {
+    margin: 0 0 12px;
+    color: var(--text-dark);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.sobre-texto p {
+    margin: 0 0 16px;
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.sobre-texto p:last-child {
+    margin-bottom: 0;
+}
+
+/* agrupa as imagens verticalmente sem interferir na estrutura principal */
+.sobre-imagens {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* imagens das seções */
+.sobre-imagem {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+}
+
+.sobre-imagem img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.sobre-imagem-logo {
+    padding: 16px;
+    background: var(--surface-color);
+}
+
+/* atividades realizadas pela ONG */
+.sobre-atividades {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.sobre-atividade {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    background: var(--surface-green);
+    border-radius: 10px;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sobre-atividade ion-icon {
+    font-size: 20px;
+}
+
+/* identificação da veterinária */
+.sobre-registro {
+    display: inline-flex;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+    background: var(--surface-green);
+    border-radius: 20px;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.sobre-texto .sobre-subtitulo {
+    margin-bottom: 18px;
+    color: var(--primary-color);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+/* seção de serviços futuros */
+.sobre-em-breve {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px;
+    background: var(--surface-soft);
+    border: 1px dashed var(--border-soft);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.sobre-em-breve ion-icon {
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    font-size: 42px;
+}
+
+.sobre-em-breve h3 {
+    margin: 0 0 8px;
+    color: var(--text-dark);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.sobre-em-breve p {
+    max-width: 440px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* tablets */
+@media (max-width: 850px) {
+    .sobre-conteudo {
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 20px;
+    }
+
+    .sobre-inverter {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .sobre-atividades {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* dispositivos móveis */
+@media (max-width: 650px) {
+    .pagina-sobre {
+        width: calc(100% - 30px);
+    }
+
+    .sobre-card {
+        padding: 18px;
+        margin-bottom: 16px;
+    }
+
+    .sobre-cabecalho {
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .sobre-cabecalho h2 {
+        font-size: 20px;
+    }
+
+    .sobre-icone {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .sobre-conteudo,
+    .sobre-inverter {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .sobre-inverter > .sobre-imagens,
+    .sobre-inverter > .sobre-texto {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .sobre-imagem {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    .sobre-texto h3 {
+        font-size: 18px;
+    }
+
+    .sobre-texto p {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .sobre-atividade {
+        font-size: 12px;
+    }
+
+    .sobre-atividade ion-icon {
+        font-size: 18px;
+    }
+
+    .sobre-em-breve {
+        padding: 20px 15px;
+    }
+}
