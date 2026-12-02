@@ -112,6 +112,43 @@ rede-pata/
 └── README.md
 ```
 
+## 🚀 Instalação e execução
+
+### Pré-requisitos
+
+- [Git](https://git-scm.com/) (para clonar o repositório).
+- [Visual Studio Code](https://code.visualstudio.com/).
+- Extensão Live Server para o Visual Studio Code.
+- Navegador web atualizado.
+
+### Executando localmente
+
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/helogigante/rede-pata.git
+   ```
+
+2. Acesse a pasta do projeto:
+
+   ```bash
+   cd rede-pata
+   ```
+
+3. Abra o projeto no Visual Studio Code:
+
+   ```bash
+   code .
+   ```
+
+4. Instale a extensão Live Server, caso ainda não esteja instalada.
+
+5. Clique com o botão direito sobre o arquivo `index.html` e selecione **Open with Live Server**.
+
+O projeto será aberto automaticamente no navegador.
+
+Não é necessário instalar dependências, configurar um banco de dados ou executar um servidor backend.
+
 ## 💾 Armazenamento de dados
 
 O projeto utiliza o `localStorage` do navegador para armazenar usuários, sessões e publicações.
