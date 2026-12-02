@@ -345,7 +345,7 @@ const animaisDemonstracao = [
         responsavel: "Responsável demonstrativo",
         telefone: "",
         email: "",
-        imagem: null
+        imagem: "./assets/img/animais/nina.png"
     },
     {
         tipo: "Para adoção",
@@ -373,7 +373,7 @@ const animaisDemonstracao = [
         responsavel: "Responsável demonstrativo",
         telefone: "",
         email: "",
-        imagem: null
+        imagem: "./assets/img/animais/mingau.png"
     },
     {
         tipo: "Para adoção",
@@ -401,7 +401,7 @@ const animaisDemonstracao = [
         responsavel: "Responsável demonstrativo",
         telefone: "",
         email: "",
-        imagem: null
+        imagem: "./assets/img/animais/pacoca.png"
     },
     {
         tipo: "Para adoção",
@@ -429,6 +429,6 @@ const animaisDemonstracao = [
         responsavel: "Responsável demonstrativo",
         telefone: "",
         email: "",
-        imagem: null
+        imagem: "./assets/img/animais/jade.png"
     }
 ];

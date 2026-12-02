@@ -140,6 +140,13 @@ O Rede Pata é um protótipo acadêmico desenvolvido exclusivamente com tecnolog
 
 Para uma implementação em produção, seria necessário desenvolver um backend, integrar um banco de dados e implementar mecanismos adequados de autenticação, segurança e armazenamento de imagens.
 
+## 📷 Imagens e dados demonstrativos
+
+As fotografias dos animais utilizadas neste projeto foram obtidas na plataforma [Pexels](https://www.pexels.com/pt-br/) e são utilizadas de acordo com sua [licença de uso](https://www.pexels.com/pt-br/license/).
+
+As imagens possuem caráter exclusivamente ilustrativo. Os nomes, descrições, informações de contato e ocorrências
+apresentados nos anúncios demonstrativos são fictícios e não representam casos reais de animais perdidos, encontrados ou disponíveis para adoção.
+
 ## 📌 Finalidade acadêmica
 
 Este projeto foi desenvolvido com finalidade educacional, buscando aplicar conhecimentos de desenvolvimento web na criação de uma solução voltada à comunidade e à causa animal.
